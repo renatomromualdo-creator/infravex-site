@@ -105,6 +105,12 @@ a { color: var(--blue-ink); }
 /* telinhas ficam fora do painel: não cobrem nenhuma informação */
 .float--a { left: -32px; bottom: 0; }
 .float--b { right: 0; top: 2px; animation-delay: -3s; }
+/* no celular o alerta aparece dentro do painel, como notificação do monitoramento */
+.dash__alert { display: none; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: rgba(25,195,125,.1); border: 1px solid rgba(25,195,125,.35); animation: alertIn .6s ease-out both; }
+.dash__alert b { display: block; color: #fff; font-size: .82rem; font-weight: 600; line-height: 1.25; }
+.dash__alert small { color: #8ff0c4; font-size: .74rem; }
+.dash__alert-ico { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: rgba(25,195,125,.2); color: var(--ok); font-weight: 800; }
+@keyframes alertIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 .techs { display: flex; align-items: center; gap: 28px; margin-top: 80px; padding: 26px 0 30px; border-top: 1px solid rgba(255,255,255,.08); }
 .techs > span { font-size: .8rem; text-transform: uppercase; letter-spacing: .14em; color: #8f9abd; white-space: nowrap; }
@@ -238,7 +244,9 @@ a { color: var(--blue-ink); }
   .hero { padding-top: 56px; }
   .stats { gap: 24px; }
   .stats dt { font-size: 1.5rem; }
-  .float--a { left: 0; } .float--b { display: none; }
+  .float--a, .float--b { display: none; }
+  .dash__alert { display: flex; }
+  .hero__visual { padding-bottom: 8px; }
   .hero__visual { padding-top: 28px; }
   .hero__sym { width: 150px; right: -10px; top: -30px; }
   .techs { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 56px; }
